@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class PracticaService {
 
-    // Cambia estos valores si el Hito 1 define otros
     private static final double NOTA_MINIMA = 0;
     private static final double NOTA_MAXIMA = 20;
     private static final double NOTA_APROBACION = 14; // equivale a 7/10
