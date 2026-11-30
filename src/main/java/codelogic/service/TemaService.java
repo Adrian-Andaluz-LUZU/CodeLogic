@@ -19,7 +19,6 @@ public class TemaService {
         cargarGlosario();
     }
 
-    // IMPORTANTE: reemplaza estos 6 módulos por los del Hito 1
     private void cargarTemas() {
         temas.add(new Tema(1, "Variables y tipos de datos",
                 "Cómo guardar información en la memoria: int, double, String y boolean."));
@@ -35,7 +34,6 @@ public class TemaService {
                 "Guardar varios datos del mismo tipo en una sola estructura."));
     }
 
-    // Roberto puede reemplazar las definiciones por las suyas
     private void cargarGlosario() {
         glosario.put("Algoritmo", "Conjunto ordenado de pasos para resolver un problema.");
         glosario.put("Programa", "Conjunto de instrucciones que la computadora puede ejecutar.");
