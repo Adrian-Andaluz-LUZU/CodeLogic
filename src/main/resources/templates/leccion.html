@@ -1,1 +1,121 @@
 
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecciones | CodeLogic Web</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <header class="header">
+        <a th:href="@{/}" class="logo">
+            <img th:src="@{/img/marca.svg}" alt="Logo CodeLogic">
+            <span>CodeLogic Web</span>
+        </a>
+
+        <nav class="nav">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/modulos}">Modulos</a>
+            <a th:href="@{/leccion}" class="activo">Lecciones</a>
+            <a th:href="@{/practica}">Practicas</a>
+        </nav>
+    </header>
+
+    <main class="section container">
+        <h1 class="section-title">Lecciones de Java</h1>
+
+        <p class="section-description">
+            Aprende los fundamentos de Java mediante explicaciones
+            y ejemplos sencillos.
+        </p>
+
+        <section class="lesson">
+            <h2>Leccion 1: Introduccion a Java</h2>
+
+            <p>
+                Java es un lenguaje de programacion utilizado para
+                desarrollar aplicaciones y sistemas informaticos.
+            </p>
+
+            <h3>Caracteristicas principales</h3>
+
+            <ul>
+                <li>Es un lenguaje orientado a objetos.</li>
+                <li>Permite desarrollar aplicaciones multiplataforma.</li>
+                <li>Cuenta con herramientas para crear programas.</li>
+            </ul>
+
+            <h3>Ejemplo de codigo</h3>
+
+            <pre class="code-box"><code>public class HolaMundo {
+    public static void main(String[] args) {
+        System.out.println("Hola Mundo");
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson">
+            <h2>Leccion 2: Variables y tipos de datos</h2>
+
+            <p>
+                Las variables permiten almacenar informacion
+                que puede utilizarse durante la ejecucion
+                de un programa.
+            </p>
+
+            <h3>Ejemplo de codigo</h3>
+
+            <pre class="code-box"><code>public class Variables {
+    public static void main(String[] args) {
+        int edad = 18;
+        double precio = 15.50;
+        String nombre = "Carlos";
+        boolean activo = true;
+
+        System.out.println(nombre);
+        System.out.println(edad);
+        System.out.println(precio);
+        System.out.println(activo);
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson">
+            <h2>Leccion 3: Estructuras de control</h2>
+
+            <p>
+                Las estructuras de control permiten tomar
+                decisiones y repetir instrucciones dentro
+                de un programa.
+            </p>
+
+            <h3>Ejemplo de condicion</h3>
+
+            <pre class="code-box"><code>public class Condicion {
+    public static void main(String[] args) {
+        int numero = 10;
+
+        if (numero > 0) {
+            System.out.println("Numero positivo");
+        } else {
+            System.out.println("Numero negativo o cero");
+        }
+    }
+}</code></pre>
+        </section>
+
+        <a th:href="@{/practica}" class="btn btn-primary">
+            Ir a las practicas
+        </a>
+    </main>
+
+    <footer class="footer">
+        <p>CodeLogic Web | Plataforma educativa de programacion</p>
+        <p>Proyecto academico</p>
+    </footer>
+
+</body>
+</html>
+
