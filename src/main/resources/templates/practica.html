@@ -1,1 +1,89 @@
 
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practicas | CodeLogic</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">
+            <img th:src="@{/img/marca.svg}" alt="Logo CodeLogic">
+            <span>CodeLogic</span>
+        </a>
+
+        <nav class="nav">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/modulos}">Modulos</a>
+            <a th:href="@{/leccion}">Lecciones</a>
+            <a th:href="@{/practica}">Practicas</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container section">
+    <h1 class="section-title">Practica tus conocimientos</h1>
+
+    <p class="section-description">
+        Resuelve los siguientes ejercicios para reforzar lo aprendido
+        sobre programacion en Java.
+    </p>
+
+    <section class="card">
+        <h2>Ejercicio 1: Variables</h2>
+        <p>
+            Crea un programa en Java que declare dos numeros enteros,
+            calcule su suma y muestre el resultado.
+        </p>
+
+        <div class="code-box">
+            <pre>
+int numero1 = 10;
+int numero2 = 5;
+int suma = numero1 + numero2;
+
+System.out.println("Resultado: " + suma);
+            </pre>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Ejercicio 2: Condicionales</h2>
+        <p>
+            Escribe un programa que permita determinar si una persona
+            es mayor o menor de edad utilizando una estructura if-else.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Ejercicio 3: Ciclos</h2>
+        <p>
+            Desarrolla un programa que muestre los numeros del 1 al 10
+            utilizando un ciclo for.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Recomendaciones</h2>
+        <ul>
+            <li>Lee cuidadosamente cada ejercicio.</li>
+            <li>Identifica las variables necesarias.</li>
+            <li>Escribe el codigo en Java.</li>
+            <li>Ejecuta y comprueba los resultados.</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>CodeLogic - Aprende programacion paso a paso</p>
+    </div>
+</footer>
+
+</body>
+</html>
+
