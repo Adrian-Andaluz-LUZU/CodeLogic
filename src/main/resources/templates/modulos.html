@@ -4,79 +4,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modulos | CodeLogic Web</title>
+    <title>Modulos | CodeLogic</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
 
-    <header class="header">
-        <a th:href="@{/}" class="logo">
+<header class="header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">
             <img th:src="@{/img/marca.svg}" alt="Logo CodeLogic">
-            <span>CodeLogic Web</span>
+            <span>CodeLogic</span>
         </a>
 
         <nav class="nav">
             <a th:href="@{/}">Inicio</a>
-            <a th:href="@{/modulos}" class="activo">Módulos</a>
+            <a th:href="@{/modulos}">Modulos</a>
             <a th:href="@{/leccion}">Lecciones</a>
-            <a th:href="@{/practica}">Prácticas</a>
+            <a th:href="@{/practica}">Practicas</a>
         </nav>
-    </header>
+    </div>
+</header>
 
-    <main class="section container">
-        <h1 class="section-title">Modulos de aprendizaje</h1>
+<main class="container section">
 
-        <p class="section-description">
-            Explora los contenidos de programación y aprende
-            Java paso a paso.
-        </p>
+    <h1 class="section-title">Modulos de aprendizaje</h1>
 
-        <div class="cards">
+    <p class="section-description">
+        Aprende programacion en Java mediante estos seis modulos.
+        Cada modulo contiene temas y ejemplos para fortalecer tus conocimientos.
+    </p>
 
-            <article class="card module-card">
-                <p class="module-number">MODULO 01</p>
-                <h3>Introduccion a Java</h3>
-                <p>
-                    Conoce que es Java, sus caracteristicas
-                    y sus principales aplicaciones.
-                </p>
-                <a th:href="@{/leccion}" class="btn btn-primary">
-                    Comenzar
-                </a>
-            </article>
+    <section class="cards">
 
-            <article class="card module-card">
-                <p class="module-number">MODULO 02</p>
-                <h3>Variables y datos</h3>
-                <p>
-                    Aprende sobre variables, constantes y
-                    tipos de datos en Java.
-                </p>
-                <a th:href="@{/leccion}" class="btn btn-primary">
-                    Comenzar
-                </a>
-            </article>
+        <article class="card module-card">
+            <span class="module-number">MODULO 01</span>
+            <h2>Introduccion a Java</h2>
+            <p>
+                Conoce el lenguaje Java, sus caracteristicas,
+                aplicaciones y estructura de un programa.
+            </p>
+            <a class="btn btn-primary" th:href="@{/leccion}">
+                Ver leccion
+            </a>
+        </article>
 
-            <article class="card module-card">
-                <p class="module-number">MODULO 03</p>
-                <h3>Estructuras de control</h3>
-                <p>
-                    Aprende a utilizar condiciones y ciclos
-                    para controlar tus programas.
-                </p>
-                <a th:href="@{/leccion}" class="btn btn-primary">
-                    Comenzar
-                </a>
-            </article>
+        <article class="card module-card">
+            <span class="module-number">MODULO 02</span>
+            <h2>Variables y tipos de datos</h2>
+            <p>
+                Aprende a declarar variables y utilizar tipos
+                de datos como int, double, char y boolean.
+            </p>
+            <a class="btn btn-primary" th:href="@{/leccion}">
+                Ver leccion
+            </a>
+        </article>
 
-        </div>
-    </main>
+        <article class="card module-card">
+            <span class="module-number">MODULO 03</span>
+            <h2>Operadores</h2>
+            <p>
+                Utiliza operadores aritmeticos, relacionales
+                y logicos para realizar operaciones.
+            </p>
+            <a class="btn btn-primary" th:href="@{/leccion}">
+                Ver leccion
+            </a>
+        </article>
 
-    <footer class="footer">
-        <p>CodeLogic Web | Plataforma educativa de programación</p>
-        <p>Proyecto académico</p>
-    </footer>
+        <article class="card module-card">
+            <span class="module-number">MODULO 04</span>
+            <h2>Estructuras condicionales</h2>
+            <p>
+                Aprende a utilizar if, else y switch
+                para tomar decisiones en tus programas.
+            </p>
+            <a class="btn btn-primary" th:href="@{/leccion}">
+                Ver leccion
+            </a>
+        </article>
+
+        <article class="card module-card">
+            <span class="module-number">MODULO 05</span>
+            <h2>Estructuras repetitivas</h2>
+            <p>
+                Utiliza los ciclos for, while y do-while
+                para repetir instrucciones.
+            </p>
+            <a class="btn btn-primary" th:href="@{/leccion}">
+                Ver leccion
+            </a>
+        </article>
+
+        <article class="card module-card">
+            <span class="module-number">MODULO 06</span>
+            <h2>Arreglos y colecciones</h2>
+            <p>
+                Aprende a almacenar y administrar datos
+                mediante arreglos y listas.
+            </p>
+            <a class="btn btn-primary" th:href="@{/leccion}">
+                Ver leccion
+            </a>
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>CodeLogic - Aprende programacion paso a paso</p>
+    </div>
+</footer>
 
 </body>
 </html>
+
 
