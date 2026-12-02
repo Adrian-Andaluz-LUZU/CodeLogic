@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{index :: cabecera('Glosario')}"></head>
+<body>
+
+<header th:replace="~{index :: encabezado('glosario')}"></header>
+
+<main class="container section">
+    <span class="eyebrow">Conceptos clave</span>
+    <h1 class="section-title">Glosario</h1>
+    <p class="section-description">
+        <span th:text="${total}">15</span> conceptos fundamentales de lógica de programación, Java y C++.
+        Escribe para buscar o filtra por categoría.
+    </p>
+
+    <!-- Búsqueda: funciona al escribir y también al enviar el formulario -->
+    <form class="buscador" th:action="@{/glosario}" method="get" role="search">
+        <input type="search" name="q" id="buscar" th:value="${q}"
+               placeholder="Buscar un concepto, por ejemplo: variable, cout, JVM" aria-label="Buscar en el glosario">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="filtro activo" data-cat="">Todos</button>
+        <button type="button" class="filtro" data-cat="Lógica">Lógica</button>
+        <button type="button" class="filtro" data-cat="Java">Java</button>
+        <button type="button" class="filtro" data-cat="C++">C++</button>
+    </div>
+
+    <p class="contador" id="contador"
+       th:text="${#lists.size(conceptos)} + ' de ' + ${total} + ' conceptos'">15 de 15 conceptos</p>
+
+    <div class="cards glosario-grid" id="glosario">
+        <article class="card concepto" th:each="c : ${conceptos}"
+                 th:attr="data-cat=${c.categoria},data-texto=${#strings.toLowerCase(c.termino + ' ' + c.categoria + ' ' + c.definicion)}">
+            <span class="tag"
+                  th:classappend="${c.categoria == 'C++'} ? 'tag-cpp' : (${c.categoria == 'Java'} ? 'tag-java' : (${c.categoria == 'Lógica'} ? 'tag-logica' : ''))"
+                  th:text="${c.categoria}">Lógica</span>
+            <h3 th:text="${c.termino}">Algoritmo</h3>
+            <p th:text="${c.definicion}">Definición.</p>
+        </article>
+    </div>
+
+    <p class="vacio" id="vacio" th:hidden="${!#lists.isEmpty(conceptos)}">
+        No se encontraron conceptos. Prueba con otra palabra.
+    </p>
+</main>
+
+<footer th:replace="~{index :: pie}"></footer>
+
+<script th:inline="javascript">
+    (function () {
+        var buscar = document.getElementById('buscar');
+        var tarjetas = document.querySelectorAll('.concepto');
+        var filtros = document.querySelectorAll('.filtro');
+        var contador = document.getElementById('contador');
+        var vacio = document.getElementById('vacio');
+        var categoria = '';
+        var total = [[${total}]];
+
+        function aplicar() {
+            var q = buscar.value.trim().toLowerCase();
+            var visibles = 0;
+            tarjetas.forEach(function (t) {
+                var ok = (!q || t.dataset.texto.indexOf(q) !== -1)
+                    && (!categoria || t.dataset.cat === categoria || t.dataset.cat.indexOf(categoria) !== -1);
+                t.hidden = !ok;
+                if (ok) { visibles++; }
+            });
+            contador.textContent = visibles + ' de ' + total + ' conceptos';
+            vacio.hidden = visibles > 0;
+        }
+
+        buscar.addEventListener('input', aplicar);
+        filtros.forEach(function (f) {
+            f.addEventListener('click', function () {
+                filtros.forEach(function (x) { x.classList.remove('activo'); });
+                f.classList.add('activo');
+                categoria = f.dataset.cat;
+                aplicar();
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>
