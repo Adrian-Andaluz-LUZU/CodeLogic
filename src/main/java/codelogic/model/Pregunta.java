@@ -7,6 +7,7 @@ public class Pregunta {
     private String texto;
     private List<String> opciones;
     private String respuestaCorrecta;
+    private String explicacion;
 
     public Pregunta() {
     }
@@ -16,6 +17,11 @@ public class Pregunta {
         this.texto = texto;
         this.opciones = opciones;
         this.respuestaCorrecta = respuestaCorrecta;
+    }
+
+    public Pregunta(int id, String texto, List<String> opciones, String respuestaCorrecta, String explicacion) {
+        this(id, texto, opciones, respuestaCorrecta);
+        this.explicacion = explicacion;
     }
 
     public int getId() {
@@ -48,5 +54,13 @@ public class Pregunta {
 
     public void setRespuestaCorrecta(String respuestaCorrecta) {
         this.respuestaCorrecta = respuestaCorrecta;
+    }
+
+    public String getExplicacion() {
+        return explicacion;
+    }
+
+    public void setExplicacion(String explicacion) {
+        this.explicacion = explicacion;
     }
 }
