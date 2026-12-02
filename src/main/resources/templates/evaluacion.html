@@ -1,1 +1,131 @@
 
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluacion | CodeLogic</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">
+            <img th:src="@{/img/marca.svg}" alt="Logo CodeLogic">
+            <span>CodeLogic</span>
+        </a>
+
+        <nav class="nav">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/modulos}">Modulos</a>
+            <a th:href="@{/leccion}">Lecciones</a>
+            <a th:href="@{/practica}">Practicas</a>
+            <a th:href="@{/evaluacion}">Evaluacion</a>
+            <a th:href="@{/glosario}">Glosario</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container section">
+
+    <h1 class="section-title">Evaluacion de Java</h1>
+
+    <p class="section-description">
+        Responde las siguientes 10 preguntas para comprobar
+        tus conocimientos sobre programacion en Java.
+    </p>
+
+    <form class="form-card">
+
+        <div class="form-group">
+            <label>1. ¿Que es Java?</label>
+            <label><input type="radio" name="p1" value="a"> Un lenguaje de programacion</label>
+            <label><input type="radio" name="p1" value="b"> Un sistema operativo</label>
+            <label><input type="radio" name="p1" value="c"> Un navegador web</label>
+        </div>
+
+        <div class="form-group">
+            <label>2. ¿Que palabra se utiliza para declarar una clase?</label>
+            <label><input type="radio" name="p2" value="a"> function</label>
+            <label><input type="radio" name="p2" value="b"> class</label>
+            <label><input type="radio" name="p2" value="c"> define</label>
+        </div>
+
+        <div class="form-group">
+            <label>3. ¿Que tipo de dato almacena numeros enteros?</label>
+            <label><input type="radio" name="p3" value="a"> String</label>
+            <label><input type="radio" name="p3" value="b"> boolean</label>
+            <label><input type="radio" name="p3" value="c"> int</label>
+        </div>
+
+        <div class="form-group">
+            <label>4. ¿Que operador realiza una suma?</label>
+            <label><input type="radio" name="p4" value="a"> +</label>
+            <label><input type="radio" name="p4" value="b"> *</label>
+            <label><input type="radio" name="p4" value="c"> /</label>
+        </div>
+
+        <div class="form-group">
+            <label>5. ¿Que estructura permite tomar decisiones?</label>
+            <label><input type="radio" name="p5" value="a"> for</label>
+            <label><input type="radio" name="p5" value="b"> if-else</label>
+            <label><input type="radio" name="p5" value="c"> import</label>
+        </div>
+
+        <div class="form-group">
+            <label>6. ¿Que ciclo se utiliza para repetir instrucciones?</label>
+            <label><input type="radio" name="p6" value="a"> while</label>
+            <label><input type="radio" name="p6" value="b"> class</label>
+            <label><input type="radio" name="p6" value="c"> package</label>
+        </div>
+
+        <div class="form-group">
+            <label>7. ¿Que palabra permite crear un objeto?</label>
+            <label><input type="radio" name="p7" value="a"> static</label>
+            <label><input type="radio" name="p7" value="b"> return</label>
+            <label><input type="radio" name="p7" value="c"> new</label>
+        </div>
+
+        <div class="form-group">
+            <label>8. ¿Que tipo de dato almacena verdadero o falso?</label>
+            <label><input type="radio" name="p8" value="a"> double</label>
+            <label><input type="radio" name="p8" value="b"> boolean</label>
+            <label><input type="radio" name="p8" value="c"> char</label>
+        </div>
+
+        <div class="form-group">
+            <label>9. ¿Como se identifica el metodo principal de Java?</label>
+            <label><input type="radio" name="p9" value="a"> public static void main</label>
+            <label><input type="radio" name="p9" value="b"> start program</label>
+            <label><input type="radio" name="p9" value="c"> begin</label>
+        </div>
+
+        <div class="form-group">
+            <label>10. ¿Que estructura permite almacenar varios elementos del mismo tipo?</label>
+            <label><input type="radio" name="p10" value="a"> if</label>
+            <label><input type="radio" name="p10" value="b"> Scanner</label>
+            <label><input type="radio" name="p10" value="c"> Arreglo</label>
+        </div>
+
+        <div class="resultado">
+            <h2>Resultado de la evaluacion</h2>
+            <p>
+                La calificacion se mostrara cuando el cuestionario
+                este conectado con la logica de evaluacion del proyecto.
+            </p>
+        </div>
+
+    </form>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>CodeLogic - Aprende programacion paso a paso</p>
+    </div>
+</footer>
+
+</body>
+</html>
+
