@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{index :: cabecera('Módulos')}"></head>
+<body>
+
+<header th:replace="~{index :: encabezado('modulos')}"></header>
+
+<main class="container section">
+
+    <span class="eyebrow">Plan de estudio</span>
+    <h1 class="section-title">Módulos de aprendizaje</h1>
+
+    <p class="section-description">
+        Aprende lógica de programación con
+        <strong th:text="${#lists.size(temas)}">6</strong> módulos. Cada uno tiene una lección
+        con ejemplos en Java y C++ y una consola para comprobar un ejercicio.
+    </p>
+
+    <section class="cards">
+
+        <article class="card module-card" th:each="tema : ${temas}">
+            <span class="module-number"
+                  th:text="'MÓDULO ' + ${#numbers.formatInteger(tema.id, 2)}">MÓDULO 01</span>
+            <h2 th:text="${tema.titulo}">Introducción a Java</h2>
+
+            <div class="module-meta">
+                <span class="tag" th:text="${tema.nivel}">Básico</span>
+                <span class="tag" th:text="${tema.duracion}">30 min</span>
+                <span class="tag" th:text="${#lists.size(tema.secciones)} + ' temas'">4 temas</span>
+            </div>
+
+            <p th:text="${tema.descripcion}">Descripción del módulo.</p>
+
+            <h3 class="module-subtitle">Aprenderás a</h3>
+            <ul class="module-list">
+                <li th:each="objetivo : ${tema.objetivos}" th:text="${objetivo}">Objetivo</li>
+            </ul>
+
+            <h3 class="module-subtitle">Contenido</h3>
+            <ol class="module-list">
+                <li th:each="seccion : ${tema.secciones}">
+                    <a th:href="@{/leccion(id=${tema.id})} + '#s' + ${seccionStat.count}"
+                       th:text="${seccion.titulo}">Sección</a>
+                </li>
+            </ol>
+
+            <a class="btn btn-primary" th:href="@{/leccion(id=${tema.id})}">
+                Ver lección
+            </a>
+        </article>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{index :: pie}"></footer>
+
+</body>
+</html>
